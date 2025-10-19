@@ -23,6 +23,10 @@ def create_app(test_config = None):
     except OSError:
         pass
 
+    # initialize db
+    import db # NOTE(ed): may need to make this local import
+    db.init_app(app)
+
     # a simple page that sayas hello
     @app.route('/hello')
     def hello():
@@ -33,3 +37,9 @@ def create_app(test_config = None):
 if __name__ == '__main__':
     app = create_app()
     app.run(debug = True)
+
+    # initialize db from python -- identical to db.init_db_command
+    # with app.app_context():
+    #     from db import init_db
+    #     init_db()
+    #     print("Initialized the database with Python")
